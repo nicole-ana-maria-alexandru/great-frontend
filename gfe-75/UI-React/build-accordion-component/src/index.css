@@ -1,0 +1,54 @@
+body {
+  font-family: sans-serif;
+}
+
+.accordion-icon {
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  display: inline-block;
+  height: 8px;
+  pointer-events: none;
+  transform: translateY(-2px) rotate(45deg);
+  width: 8px;
+}
+
+.accordion-icon--rotated {
+  transform: translateY(2px) rotate(-135deg); /**inverses the direction of the chevron icon - will point up instead of down*/
+}
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  row-gap: 4px; /**the gap between the accordion items*/
+}
+
+.accordion-item {
+  display: flex;
+  flex-direction: column; /**this makes the children of accordion-item act like blocks and that's why they fill the width of the parent*/
+  padding-top: 4px;
+}
+
+.accordion-item:not(:first-child) { /**set top border for all children of accordion-item except the first child*/
+  border-top: 1px solid #eee;
+}
+
+.accordion-item-title {
+  display: flex;
+  justify-content: space-between; /**this separates the title and icon to left and right respectively*/
+  background: none;
+  border: none;
+  padding: 5px;
+  font-weight: 500px;
+  cursor: pointer;
+}
+
+.accordion-item-title:hover {
+  background-color: #eee;
+}
+
+.accordion-item-content {
+  padding: 5px;
+  font-size: 14px;
+  line-height: 1.3em;
+}
